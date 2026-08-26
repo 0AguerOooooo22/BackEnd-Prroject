@@ -23,11 +23,9 @@ export const register = async (req: Request,res: Response): Promise<void> => {
             role
         });
 
-        const token = generateToken(user._id, user.role);
 
         res.status(201).json({
             message: "User registered successfully.",
-            token,
             user: {
                 id: user._id,
                 fullName: user.fullName,
@@ -44,7 +42,7 @@ export const login = async (req: Request,res: Response): Promise<void> => {
     try {
         const { email, password } = req.body;
 
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email }).select("+password");
 
         if (!user) {
             res.status(400).json({msg: "Invalid email or password"});

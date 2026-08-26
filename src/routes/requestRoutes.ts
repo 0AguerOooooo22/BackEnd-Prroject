@@ -5,8 +5,8 @@ import {
     getListingRequests,
     updateRequestStatus,
     cancelMyRequest
-} from "../controllers/requestController";
-import { authc, authz } from "../middleware/auth";
+} from "../Controllers/requestController";
+import { authc, authz } from "../middleware/AuthMiddleware";
 
 const router = Router();
 
@@ -139,16 +139,6 @@ router.get(
  *         application/json:
  *           schema:
  *             $ref: '#/components/schemas/UpdateRequestStatus'
- *             type: object
- *             required:
- *               - status
- *             properties:
- *               status:
- *                 type: string
- *                 enum:
- *                   - accepted
- *                   - declined
- *                 example: accepted
  *     responses:
  *       200:
  *         description: Request status updated successfully
