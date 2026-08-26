@@ -5,7 +5,7 @@ import {
     getListingRequests,
     updateRequestStatus,
     cancelMyRequest
-} from "../Controllers/requestController";
+} from "../controllers/requestController";
 import { authc, authz } from "../middleware/AuthMiddleware";
 
 const router = Router();
