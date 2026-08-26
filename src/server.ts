@@ -1,6 +1,8 @@
 import "dotenv/config";
 import app from "./app";
 import { connectDB } from "./config/db";
+import dns from "dns";
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const PORT = Number(process.env.PORT) || 3000;
 
